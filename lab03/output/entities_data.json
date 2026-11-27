@@ -1,0 +1,26 @@
+[
+  {
+    "course": "data",
+    "format": "online",
+    "group_number": 2,
+    "certificate": "да",
+    "is_ready": true,
+    "clarification_question": null
+  },
+  {
+    "course": "python",
+    "format": "onsite",
+    "group_number": 4,
+    "certificate": "нет",
+    "is_ready": true,
+    "clarification_question": null
+  },
+  {
+    "course": "web",
+    "format": null,
+    "group_number": null,
+    "certificate": null,
+    "is_ready": false,
+    "clarification_question": "Какой формат обучения вам предпочтительнее: онлайн или офлайн?"
+  }
+]
