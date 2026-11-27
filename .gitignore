@@ -1,0 +1,21 @@
+# Секретные данные
+.env
+.env.*
+!.env.example
+
+# Кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Системные файлы macOS
+.DS_Store
+
+# Настройки редакторов
+.vscode/
+.idea/
+
+# Виртуальные окружения
+.venv/
+venv/

@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "BookItem": {
+      "additionalProperties": false,
+      "properties": {
+        "book_id": {
+          "enum": [
+            "dune",
+            "hobbit",
+            "martian",
+            "solaris"
+          ],
+          "title": "Book Id",
+          "type": "string"
+        },
+        "edition": {
+          "enum": [
+            "standard",
+            "illustrated",
+            "gift"
+          ],
+          "title": "Edition",
+          "type": "string"
+        },
+        "cover": {
+          "enum": [
+            "soft",
+            "hard"
+          ],
+          "title": "Cover",
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "book_id",
+        "edition",
+        "cover",
+        "quantity"
+      ],
+      "title": "BookItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/BookItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "needs_clarification": {
+      "title": "Needs Clarification",
+      "type": "boolean"
+    },
+    "clarification_question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Clarification Question"
+    }
+  },
+  "required": [
+    "items",
+    "needs_clarification",
+    "clarification_question"
+  ],
+  "title": "OrderExtraction",
+  "type": "object"
+}
