@@ -1,6 +1,9 @@
 import numpy as np
 import json
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -70,3 +73,58 @@ print('Ближе по евклидову расстоянию:', *best_euclidea
 
 with open(BASE_DIR / 'task1_vectors.json', 'w', encoding='utf-8') as file:
     json.dump(vectors, file, ensure_ascii=False, indent=2)
+
+# ----------task2----------
+
+print('Task 2')
+
+load_dotenv(BASE_DIR / '.env')
+
+api_key = os.getenv('LLM_API_KEY')
+base_url = os.getenv('LLM_BASE_URL')
+model_name = os.getenv('EMBEDDING_MODEL')
+
+if not api_key or not base_url or not model_name:
+    raise RuntimeError('Не заполнены настройки в файле .env')
+
+
+client = OpenAI(
+    api_key=api_key,
+    base_url=base_url
+)
+
+def embed(texts):
+    response = client.embeddings.create(
+        model=model_name,
+        input=texts,
+        encoding_format='float'
+    )
+
+    items = sorted(response.data, key=lambda item: item.index)
+
+    return [item.embedding for item in items]
+
+phrases = [
+    'Компьютер подключён к сети',
+    'У компьютера есть подключение к сети',
+    'Компьютер отключён от сети'
+]
+
+phrase_vectors = embed(phrases)
+for i, (phrase, vector) in enumerate(zip(phrases, phrase_vectors), start=1):
+    print(f'\nФраза {i}: {phrase}')
+    print(f'Размерность: {len(vector)}')
+    print(f'Первые три координаты: {vector[:3]}')
+    print(f'Модуль вектора {i}: {np.linalg.norm(vector):.3f}')
+
+records = [
+    {'text': text, 'embedding': vector}
+    for text, vector in zip(phrases, phrase_vectors)
+]
+
+with open(BASE_DIR / 'task2_vectors.json', 'w', encoding='utf-8') as file:
+    json.dump(records, file, ensure_ascii=False, indent=2)
+
+# ----------task3----------
+
+print('Task 3')
